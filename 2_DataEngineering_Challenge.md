@@ -1,8 +1,8 @@
 # Data Engineering Challenge: Medallion ETL Pipeline
 
 > [!IMPORTANT]
-> Use the platform you are most productive with: local PySpark (recommended, see the
-> [Spark setup](./Readme.md#data-engineering-challenge-spark-setup)), Databricks, Google Colab, BigQuery, or anything
+> Use the platform you are most productive with: local PySpark (recommended, see
+> [Getting Started](./Readme.md#getting-started)), Databricks, Google Colab, BigQuery, or anything
 > comparable. AI-assisted IDEs are welcome. Generate as much code as you like, but be ready to explain it.
 >
 > This is a ~30 minute exercise. Working code and clear reasoning matter more than completeness.
@@ -60,8 +60,8 @@ run against local disk, S3, ADLS or GCS.
 
 ## Starting point
 
-After the [Spark setup](./Readme.md#data-engineering-challenge-spark-setup), create your script or notebook in the
-repository root and start with:
+After [Getting Started](./Readme.md#getting-started) steps 1–4, create your script or notebook in the
+repository folder and start with:
 
 ```python
 from spark_setup import get_spark

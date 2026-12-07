@@ -1,6 +1,6 @@
 # AI On-site Challenges
 
-If you're not instructed otherwise, please start with
+Welcome! If you're not instructed otherwise, please start with
 
 1. [The data science challenge](./1_DataScience_Challenge.md)
 
@@ -10,67 +10,74 @@ If you were invited for data engineering, continue with
 
 ## Getting Started
 
-### Option 1 — Local setup with uv
+You can use any tool you like. If you work with Python, follow the five steps below. They take a few minutes;
+if you can, do them before the interview.
 
-It is not required to use Python! However, if you want to, we recommend [uv](https://docs.astral.sh/uv/):
+> [!TIP]
+> No local setup possible, or something does not work? Switch to [Google Colab](#google-colab-no-local-setup)
+> instead of losing time. It works in the browser.
+
+### Step 1 — Get the repository
 
 ```bash
-# Install uv (macOS/Linux) — see https://docs.astral.sh/uv/ for other options
+git clone https://github.com/squer-solutions/CO2-Electricity-Analysis.git
+cd CO2-Electricity-Analysis
+```
+
+No git? On GitHub, click **Code → Download ZIP** and unpack it.
+
+### Step 2 — Install uv
+
+[uv](https://docs.astral.sh/uv/) installs Python and all libraries for you. You do not need to install Python or
+Java yourself, and the Python already on your machine does not matter.
+
+```bash
+# macOS, Linux, WSL2
 curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
+```powershell
 # Windows (PowerShell)
-# powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-
-# Create the environment (auto-installs Python 3.13 + all dependencies)
-uv sync
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-You do not need to install Python yourself, and the Python version already on your machine does not matter: uv
-downloads Python 3.13 for this project. To use a different version, run e.g. `uv sync --python 3.14`
-(3.10 to 3.15 are tested).
+Afterwards, **open a new terminal** so that the `uv` command is found.
 
-Then run your analysis:
+### Step 3 — Install the dependencies
+
+Run this inside the repository folder:
+
+| Challenge        | Command                 | Download | Duration                                      |
+| ---------------- | ----------------------- | -------- | --------------------------------------------- |
+| Data science     | `uv sync`               | ~140 MB  | usually under a minute                        |
+| Data engineering | `uv sync --group spark` | ~600 MB  | ~1 minute on a fast connection, up to 5 on slow Wi-Fi |
+
+The data engineering command includes everything for the data science challenge.
+
+### Step 4 — Check Spark (data engineering only)
 
 ```bash
-# Option A — run a script directly
-uv run python your_analysis.py
-
-# Option B — Jupyter Lab (pulled in on the fly, no dependency change)
-uv run --with jupyterlab jupyter lab
+uv run python spark_setup.py
 ```
 
-You will find the interpreter in `.venv/bin/python`.
+After 10–20 seconds you should see a line like this:
 
-### Option 2 — Google Colab (no local setup)
-
-Prefer to work in the browser? Open [Google Colab](https://colab.research.google.com/) and, in a new notebook, clone the repository:
-
-```python
-!git clone https://github.com/squer-solutions/CO2-Electricity-Analysis.git
-%cd CO2-Electricity-Analysis
+```text
+OK: Spark 4.2.1, Java 21, Python 3.13.18: wrote and read 29137 rows, first country 'AFGHANISTAN' (9s)
 ```
 
-Most libraries (pandas, plotly, scipy, statsmodels) are preinstalled in Colab; install the rest on demand, e.g.:
+If your machine has no suitable Java, the script downloads one first (~45 MB, once, into the `.jdk/` folder).
 
-```python
-!pip install polars
-```
+### Step 5 — Start working
 
-The datasets are now available under `datasets/`, ready to load.
+Create your notebooks and scripts **in the repository folder itself, not in a subfolder**, so that `datasets/...`
+and `spark_setup` are found.
 
-## Data Engineering Challenge: Spark Setup
+- **Jupyter Lab:** `uv run --with jupyterlab jupyter lab`
+- **VS Code / PyCharm:** select `.venv/bin/python` (Windows: `.venv\Scripts\python.exe`) as interpreter or kernel
+- **Plain script:** `uv run python your_analysis.py`
 
-Only needed for the data engineering challenge. If you can, do this before the interview: the first install
-downloads about 450 MB (mostly Spark itself) and takes a few minutes on a slow connection.
-
-### Local (macOS, Linux, Windows via WSL2)
-
-```bash
-uv sync --group spark               # Python packages incl. PySpark 4.2
-uv run python spark_setup.py        # checks the setup, prints "OK: Spark 4.2.1, Java 21, ..."
-```
-
-In your own scripts and notebooks (created in the repository root), get a ready-to-use Spark session with:
+For the data engineering challenge, get a ready-to-use Spark session with:
 
 ```python
 from spark_setup import get_spark
@@ -78,19 +85,28 @@ from spark_setup import get_spark
 spark = get_spark()
 ```
 
-**You do not need to install Java.** Spark 4.2 runs on Java 17, 21 or 25. `get_spark()` uses one of these if it is
-installed. Otherwise it downloads Eclipse Temurin 21 (~45 MB) once into the `.jdk/` folder of this repository.
-Other versions, such as Java 11 or the newest Java 27, do not work with Spark and are skipped automatically.
+## Windows
 
-**Windows:** Spark cannot write files on native Windows without extra Hadoop binaries. Please use
-[WSL2](https://learn.microsoft.com/windows/wsl/install) (open an Ubuntu terminal and follow the steps above) or
-Google Colab.
+- **Data science:** works natively with the steps above.
+- **Data engineering:** Spark cannot write files on native Windows. Use Google Colab (fastest) or
+  [WSL2](https://learn.microsoft.com/windows/wsl/install): run `wsl --install` in an administrator PowerShell,
+  restart, open "Ubuntu" and follow the steps above in that terminal.
 
-### Google Colab
+## Google Colab (no local setup)
+
+Open [Google Colab](https://colab.research.google.com/), create a new notebook and run in the first cell:
 
 ```python
 !git clone https://github.com/squer-solutions/CO2-Electricity-Analysis.git
 %cd CO2-Electricity-Analysis
+```
+
+**Data science:** most libraries (pandas, plotly, scipy, statsmodels) are preinstalled. Install the rest on demand,
+e.g. `!pip install polars`.
+
+**Data engineering:** additionally run
+
+```python
 !pip install -q pyspark==4.2.1
 
 from spark_setup import get_spark
@@ -98,26 +114,26 @@ from spark_setup import get_spark
 spark = get_spark()
 ```
 
-### Without uv
+## Without uv
 
-Any Python from 3.10 to 3.14 works with pip:
+Prefer plain pip? Create and activate a virtual environment, then install:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install pyspark==4.2.1 "pandas<3" pyarrow
-python spark_setup.py
+pip install pandas polars plotly statsmodels ipykernel nbformat      # data science
+pip install pyspark==4.2.1 "pandas<3" pyarrow                        # data engineering
 ```
 
-### Troubleshooting
+## Troubleshooting
 
 | Problem | Solution |
 | --- | --- |
-| `ModuleNotFoundError: No module named 'pyspark'` | Run `uv sync --group spark` again. A plain `uv sync` removes Spark. |
-| `ModuleNotFoundError: No module named 'spark_setup'` | Create your script or notebook in the repository root, not in a subfolder. |
-| Jupyter or VS Code cannot find packages | Select the kernel/interpreter `.venv/bin/python` of this repository. |
-| `Java gateway process exited` | Run `uv run python spark_setup.py`; it reports which Java it uses. Restart the notebook kernel afterwards. |
-| Java download is blocked (e.g. corporate proxy) | Install Java 21 yourself, e.g. `brew install openjdk@21` or `sudo apt install openjdk-21-jre-headless`. `get_spark()` finds it automatically. |
+| `uv: command not found` | Open a new terminal after installing uv. |
+| `No module named 'pyspark'` | Run `uv sync --group spark`. A plain `uv sync` removes Spark again. |
+| `No module named 'spark_setup'` or `datasets/...` not found | Work in the repository folder itself, not in a subfolder. |
+| Notebook or IDE cannot find the libraries | Select the `.venv` interpreter of this repository (Step 5). |
+| `Java gateway process exited` | Run `uv run python spark_setup.py` and restart your notebook kernel. |
+| Java download blocked, e.g. by a corporate proxy | Install Java 21 (`brew install openjdk@21` or `sudo apt install openjdk-21-jre-headless`); it is found automatically. |
+| Anything else | Switch to Google Colab and tell us. Setup problems are not part of the challenge. |
 
 > [!IMPORTANT]
 > To us, it is important to see how you think, analyze, and fit certain tools together. There is no need to do

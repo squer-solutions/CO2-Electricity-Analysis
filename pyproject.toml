@@ -15,9 +15,10 @@ spark = [
     "pyspark==4.2.1",
     "pyarrow>=18.0.0",
     "certifi",
-    # PySpark 4.2 does not fully support pandas 3 yet; pandas 2.3 has no wheels for Python 3.15+.
-    "pandas<3; python_version < '3.15'",
-    "pandas>=3; python_version >= '3.15'",
+    # PySpark 4.2 does not fully support pandas 3 yet, but pandas 2.3 has no wheels for Python 3.15+ or Windows on ARM.
+    # Spark does not run on native Windows anyway, so Windows keeps pandas 3.
+    "pandas<3; python_version < '3.15' and sys_platform != 'win32'",
+    "pandas>=3; python_version >= '3.15' or (sys_platform == 'win32' and python_version >= '3.11')",
 ]
 
 [tool.uv]
