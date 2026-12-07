@@ -4,7 +4,7 @@
 > You can use whatever you want: Python, TypeScript, Julia, Pandas, Polars, Mojo, or even R and Excel. 
 > Also, AI-assisted IDEs are highly welcome.
 > 
-> Consider the use of [Jupyter Notebooks](https://jupyter.org) to show plots and Dataframes. However, it you have your own tools, feel free to use them 
+> Consider VS Code with interactive cells (see the [Readme](./Readme.md#step-5--start-working)) or [Jupyter Notebooks](https://jupyter.org) to show plots and Dataframes. However, if you have your own tools, feel free to use them.
 >
 > Please feel free to generate all the code you want! Please explain it, however. **This challenge is not about your coding skills but your analytical thinking for data!** 
 

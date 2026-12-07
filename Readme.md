@@ -50,7 +50,7 @@ Run this inside the repository folder:
 | Challenge        | Command                 | Download | Duration                                      |
 | ---------------- | ----------------------- | -------- | --------------------------------------------- |
 | Data science     | `uv sync`               | ~140 MB  | usually under a minute                        |
-| Data engineering | `uv sync --group spark` | ~600 MB  | ~1 minute on a fast connection, up to 5 on slow Wi-Fi |
+| Data engineering | `uv sync --group spark` | ~600 MB  | under a minute on a fast connection, up to 5 on slow Wi-Fi |
 
 The data engineering command includes everything for the data science challenge.
 
@@ -70,20 +70,29 @@ If your machine has no suitable Java, the script downloads one first (~45 MB, on
 
 ### Step 5 — Start working
 
-Create your notebooks and scripts **in the repository folder itself, not in a subfolder**, so that `datasets/...`
-and `spark_setup` are found.
+Use whatever editor you like. Our suggestion is **VS Code with interactive cells**: plain `.py` files, split into
+cells by `# %%`, that you run one by one like a notebook.
 
-- **Jupyter Lab:** `uv run --with jupyterlab jupyter lab`
-- **VS Code / PyCharm:** select `.venv/bin/python` (Windows: `.venv\Scripts\python.exe`) as interpreter or kernel
+1. After Step 3, open the **repository folder** in VS Code (`code .` or **File → Open Folder**), not just a single
+   file. The folder comes with presets that use the project's `.venv` interpreter.
+2. When VS Code asks, install the recommended extensions (Python, Jupyter, Rainbow CSV, Data Wrangler).
+3. Open `starter/data_science.py` or `starter/data_engineering.py` and work right there.
+4. Click **Run Cell** above a cell, or press **Shift+Enter**. The output, tables and plots appear in the
+   Interactive Window next to your code. New cells start with `# %%`.
+
+To look at the data:
+
+- **Rainbow CSV** gives every column its own colour when you open a CSV file from `datasets/`.
+- **Data Wrangler** shows large tables with sorting, filtering and column statistics. Right-click a `.csv` or
+  `.parquet` file in the Explorer and choose **Open in Data Wrangler**, or open a pandas DataFrame from the
+  **Jupyter → Variables** panel. For Spark, look at a sample: `df.limit(1000).toPandas()`. If Data Wrangler asks for
+  a kernel, choose `.venv`.
+
+Other options:
+
+- **Jupyter Lab:** `uv run --with jupyterlab jupyter lab`, then create notebooks in the repository folder itself
+- **PyCharm or other IDEs:** select `.venv/bin/python` (Windows: `.venv\Scripts\python.exe`) as interpreter
 - **Plain script:** `uv run python your_analysis.py`
-
-For the data engineering challenge, get a ready-to-use Spark session with:
-
-```python
-from spark_setup import get_spark
-
-spark = get_spark()
-```
 
 ## Windows
 
@@ -129,8 +138,8 @@ pip install pyspark==4.2.1 "pandas<3" pyarrow                        # data engi
 | --- | --- |
 | `uv: command not found` | Open a new terminal after installing uv. |
 | `No module named 'pyspark'` | Run `uv sync --group spark`. A plain `uv sync` removes Spark again. |
-| `No module named 'spark_setup'` or `datasets/...` not found | Work in the repository folder itself, not in a subfolder. |
-| Notebook or IDE cannot find the libraries | Select the `.venv` interpreter of this repository (Step 5). |
+| `No module named 'spark_setup'` or `datasets/...` not found | VS Code: open the repository folder, not a single file. Jupyter Lab: create notebooks in the repository folder itself. |
+| Notebook or IDE cannot find the libraries | VS Code: Command Palette → **Python: Select Interpreter** → `.venv`. Other IDEs: see Step 5. |
 | `Java gateway process exited` | Run `uv run python spark_setup.py` and restart your notebook kernel. |
 | Java download blocked, e.g. by a corporate proxy | Install Java 21 (`brew install openjdk@21` or `sudo apt install openjdk-21-jre-headless`); it is found automatically. |
 | Anything else | Switch to Google Colab and tell us. Setup problems are not part of the challenge. |

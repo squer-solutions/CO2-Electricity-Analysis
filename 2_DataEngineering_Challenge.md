@@ -69,13 +69,5 @@ run against local disk, S3, ADLS or GCS.
 
 ## Starting point
 
-After [Getting Started](./Readme.md#getting-started) steps 1–4, create your script or notebook in the
-repository folder and start with:
-
-```python
-from spark_setup import get_spark
-
-spark = get_spark()
-co2 = spark.read.csv("datasets/annual-co2-emissions-per-country.csv", header=True)
-co2.show(5)
-```
+After [Getting Started](./Readme.md#getting-started), open `starter/data_engineering.py`. In VS Code, run its cells
+right there; with other tools, copy them into a script or notebook in the repository folder.
