@@ -1,14 +1,24 @@
 [project]
 name = "onboarding_datascience"
 version = "0.1.0"
-description = "SQUER Data Science on-site challenge"
+description = "SQUER Data Science and Data Engineering on-site challenges"
 authors = [
     {name = "Alfred Feldmeyer", email = "alfred.feldmeyer@squer.io"},
 ]
-dependencies = ["pandas>=2.3.0", "polars>=1.31.0", "ipykernel>=6.29.5", "plotly>=6.1.2", "nbformat>=5.10.4", "wheel>=0.45.1", "scipy==1.15.3", "statsmodels>=0.14.0"]
-requires-python = "==3.13.*"
+dependencies = ["pandas>=2.3.0", "polars>=1.31.0", "ipykernel>=6.29.5", "plotly>=6.1.2", "nbformat>=5.10.4", "wheel>=0.45.1", "scipy>=1.15.3", "statsmodels>=0.14.5"]
+requires-python = ">=3.10"
 license = {text = "MIT"}
 
+[dependency-groups]
+# Data engineering challenge only, as PySpark alone is a ~430 MB download: `uv sync --group spark`
+spark = [
+    "pyspark==4.2.1",
+    "pyarrow>=18.0.0",
+    "certifi",
+    # PySpark 4.2 does not fully support pandas 3 yet; pandas 2.3 has no wheels for Python 3.15+.
+    "pandas<3; python_version < '3.15'",
+    "pandas>=3; python_version >= '3.15'",
+]
 
 [tool.uv]
 package = false
