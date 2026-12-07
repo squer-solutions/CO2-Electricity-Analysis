@@ -22,7 +22,8 @@ Build a small Bronze → Silver → Gold pipeline for the two datasets in the `d
 
 - Load both CSV files as they are.
 - Add lineage metadata, at least a `loaded_at` timestamp.
-- Write each dataset to a structured format (Parquet, Delta, or a table).
+- Write each dataset to a structured format. Parquet is all you need; use Delta or tables only if your platform
+  already provides them (the local setup does not include Delta).
 
 ### 2. Silver: cleaned and conformed
 
@@ -46,8 +47,16 @@ Add an aggregation if you like, for example per year.
 
 ### 5. Incremental load (optional)
 
-A new delivery arrives with 2024 values and a corrected value for an earlier year. Show how your pipeline picks it up
-without creating duplicates, and what happens if the same delivery is loaded twice.
+A new CO₂ delivery arrives with 2024 values and a corrected value for Germany 2023:
+
+```csv
+Country Name,Code,Year,Annual CO₂ emissions
+Germany,DEU,2023,600000000
+Germany,DEU,2024,580000000
+India,IND,2024,3200000000
+```
+
+Show how your pipeline picks it up without creating duplicates, and what happens if the same delivery is loaded twice.
 
 ## Deliverables
 
